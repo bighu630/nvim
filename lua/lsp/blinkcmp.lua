@@ -24,9 +24,8 @@ local function config()
 			},
 		},
 		sources = {
-			default = { "lsp", "path", "snippets", "buffer", "codeium" },
+			default = { "lsp", "path", "snippets", "buffer" },
 			providers = {
-				codeium = { name = "Codeium", module = "codeium.blink", async = true },
 				lsp = {
 					name = "LSP",
 					module = "blink.cmp.sources.lsp",
@@ -100,34 +99,6 @@ return {
 			lazy = true,
 			-- make sure to set opts so that lazy.nvim calls blink.compat's setup
 			opts = {},
-		},
-		{
-			"Exafunction/codeium.nvim",
-			cmd = "Codeium",
-			event = "VeryLazy",
-			build = ":Codeium Auth",
-			opts = {
-				virtual_text = {
-					enabled = true,
-					filetype = {
-						DressingInput = false,
-					},
-					key_bindings = {
-						-- Accept the current completion.
-						accept = "<C-CR>",
-						-- Accept the next word.
-						accept_word = false,
-						-- Accept the next line.
-						accept_line = false,
-						-- Clear the virtual text.
-						clear = false,
-						-- Cycle to the next completion.
-						next = "<M-]>",
-						-- Cycle to the previous completion.
-						prev = "<M-[>",
-					},
-				},
-			},
 		},
 		{
 			"echasnovski/mini.snippets",
