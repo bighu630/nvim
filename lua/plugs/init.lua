@@ -40,11 +40,6 @@ return {
 		config = require("ui.barbar").barbar,
 	},
 	{
-		"mbbill/undotree",
-		lazy = true,
-		cmd = "UndotreeToggle",
-	},
-	{
 		"xiyaowong/transparent.nvim",
 		lazy = false,
 		config = require("ui.transparent").transparent,

@@ -49,8 +49,6 @@ local trouble_map = {
 local tree_map = {
 	-- 打开文件树
 	["n|ff"] = map_cr("NvimTreeToggle"):with_noremap():with_silent(),
-	-- Plugin Undotree
-	["n|<Leader>uu"] = map_cr("UndotreeToggle"):with_noremap():with_silent(),
 }
 
 local telescope_map = {

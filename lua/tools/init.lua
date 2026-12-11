@@ -138,11 +138,6 @@ return {
 		-- },
 	},
 	{
-		"mbbill/undotree",
-		lazy = true,
-		cmd = "UndotreeToggle",
-	},
-	{
 		"catgoose/nvim-colorizer.lua",
 		lazy = true,
 		event = "BufReadPost",
