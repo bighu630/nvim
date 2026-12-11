@@ -42,11 +42,7 @@ augroup _load_break_points
     autocmd FileType c,cpp,go,python,lua,java :lua require('dap.dap-util').load_breakpoints()
 augroup end
 
-" auto format on save
-augroup FormatAutogroup
-    autocmd!
-    autocmd BufWritePost * FormatWrite
-augroup END
+" auto format on save 已迁移至 lua/lsp/formatter.lua（支持 format_disabled_dirs.txt 目录黑名单）
 
 "" git highlight
 "function! ConflictsHighlight() abort

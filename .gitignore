@@ -1,3 +1,4 @@
 lazy-lock.json
 stylua.toml
 /lua/matugen.lua
+format_disabled_dirs.txt

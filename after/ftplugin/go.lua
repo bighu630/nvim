@@ -27,11 +27,15 @@ local function gofmt_buf()
 	vim.fn.winrestview(view)
 end
 
--- 保存自动格式化（只 gofmt）。不想要就 :lua vim.g.go_autoformat = 0
+-- 保存自动格式化（只 gofmt）。不想要就 :lua vim.g.go_autoformat = 0 或加入 format_disabled_dirs.txt
 if vim.g.go_autoformat ~= 0 then
 	vim.api.nvim_create_autocmd("BufWritePre", {
 		buffer = bufnr,
-		callback = gofmt_buf,
+		callback = function()
+			if not require("lsp.formatter").is_format_disabled(bufnr) then
+				gofmt_buf()
+			end
+		end,
 	})
 end
 
