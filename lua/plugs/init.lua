@@ -36,7 +36,6 @@ return {
 	{
 		"romgrk/barbar.nvim",
 		lazy = true,
-		version = "*",
 		event = "BufReadPost",
 		config = require("ui.barbar").barbar,
 	},
@@ -101,8 +100,7 @@ return {
 	{
 		"windwp/nvim-autopairs",
 		event = "InsertEnter",
-		config = true,
-		opts = require("lsp.autopairs").autopairs,
+		config = require("lsp.autopairs").autopairs,
 	},
 	---------------------------------------lsp end--------------------------------------
 	---------------------------------------lspsaga--------------------------------------

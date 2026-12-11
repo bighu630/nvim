@@ -4,8 +4,8 @@ local function config()
 			-- set to 'none' to disable the 'default' preset
 			preset = "default",
 
-			["<tab>"] = { "select_next", "snippet_forward", "fallback" },
-			["<s-tab>"] = { "select_prev", "snippet_backward", "fallback" },
+			["<Tab>"] = { "select_next", "snippet_forward", "fallback" },
+			["<S-Tab>"] = { "select_prev", "snippet_backward", "fallback" },
 			["<CR>"] = {
 				"accept",
 				"fallback",
@@ -14,14 +14,19 @@ local function config()
 			["<Down>"] = { "select_next", "fallback" },
 
 			-- disable a keymap from the preset
-			["<C-e>"] = {},
+			["<C-e>"] = false,
 
 			-- show with a list of providers
 			["<C-space>"] = {
 				function(cmp)
-					cmp.show({ providers = { "snippets" } })
+					return cmp.show({ providers = { "snippets" } })
 				end,
 			},
+		},
+		fuzzy = {
+			-- v2 (main) 暂无预编译二进制且本机未安装 Rust，先使用纯 Lua 实现
+			-- 后续安装 Rust 或官方发布 v2 正式 tag 后，可切换为 "prefer_rust_with_warning"
+			implementation = "lua",
 		},
 		sources = {
 			default = { "lsp", "path", "snippets", "buffer" },
@@ -52,7 +57,6 @@ local function config()
 						-- search_paths = { vim.fn.stdpath("config") .. "/my-snippets" },
 						global_snippets = { "all" },
 						extended_filetypes = {},
-						ignored_filetypes = {},
 					},
 				},
 				buffer = {
@@ -89,34 +93,21 @@ end
 
 return {
 	"saghen/blink.cmp",
+	branch = "main", -- v2 目前在 main 分支开发（官方发布 v2.* tag 后可改为 version = "2.*"）
 	dependencies = {
-		-- add blink.compat to dependencies
-		{
-			"saghen/blink.compat",
-			-- use v2.* for blink.cmp v1.*
-			version = "2.*",
-			-- lazy.nvim will automatically load the plugin when it's required by blink.cmp
-			lazy = true,
-			-- make sure to set opts so that lazy.nvim calls blink.compat's setup
-			opts = {},
-		},
-		{
-			"echasnovski/mini.snippets",
-			dependencies = {
-				"rafamadriz/friendly-snippets", -- 提供大量预设代码片段
-			},
-			-- config = function()
-			-- 	require("luasnip.loaders.from_vscode").lazy_load()
-			-- end,
-		},
-		-- ... Other dependencies
+		"saghen/blink.lib",
+		-- optional: provides snippets for the snippet source
+		"rafamadriz/friendly-snippets",
 	},
+	-- 若后续安装 Rust 启用原生 fuzzy matcher，可取消注释：
+	-- build = function()
+	-- 	require("blink.cmp").build():pwait()
+	-- end,
 	event = "BufReadPre",
-	version = "*", -- REQUIRED release tag to download pre-built binaries
 	-- https://github.com/chrisgrieser/.config/blob/main/nvim/lua/plugins/blink-cmp.lua
 
 	---@module "blink.cmp"
 	---@type blink.cmp.Config
-	---
 	opts = config(),
+	opts_extend = { "sources.default" },
 }
