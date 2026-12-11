@@ -144,7 +144,7 @@ return {
 	require("tools.neotest"),
 	{
 		"Wansmer/symbol-usage.nvim",
-		event = "BufReadPre", -- need run before LspAttach if you use nvim 0.9. On 0.10 use 'LspAttach'
+		event = "LspAttach", -- need run before LspAttach if you use nvim 0.9. On 0.10 use 'LspAttach'
 		config = require("tools.symbol-usage").symbol_usage,
 	},
 	{
