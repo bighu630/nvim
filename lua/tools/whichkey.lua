@@ -580,8 +580,7 @@ function config.whichkey()
 			nowait = true,
 			remap = false,
 		},
-		{ "<Space>go", "<cmd>Telescope git_status<cr>", desc = "Open changed file", nowait = true, remap = false },
-		{ "<Space>gp", "<cmd>DiffviewOpen<CR>", desc = "Diff Project", nowait = true, remap = false },
+		{ "<Space>gp", "<cmd>DiffviewToggle<CR>", desc = "Diff Project", nowait = true, remap = false },
 		{
 			"<Space>gr",
 			"<cmd>lua require 'gitsigns'.reset_hunk()<cr>",
@@ -660,7 +659,6 @@ function config.whichkey()
 		{ "<space>t", group = "Neotest", nowait = true, remap = false },
 		{ "<space>ts", "<cmd>lua require('neotest').summary.toggle()<cr>" },
 		{ "<space>tr", "<cmd>lua require('neotest').run.run({strategy = 'dap'})<cr>", desc = "debug nerest test" },
-
 	})
 
 	setup_snacks_keys(which_key)
